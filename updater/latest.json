@@ -1,7 +1,7 @@
 {
-  "versionCode": 72,
-  "versionName": "2.14.4",
+  "versionCode": 73,
+  "versionName": "2.14.5",
   "tier": "patch",
-  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.4/neverhide-empire-v2.14.4.apk",
-  "changelog": "v2.14.4 - The Alphabet\n\n- Added Letter C shape to the Illusion wallpaper engine.\n- Fixed the B-Curve to exactly match the AI reference image's 'B' shape with its two interior cutouts.\n- The shape picker now includes: Heart, Circle, Pentagon, Fish, S-Curve, B-Curve, Letter C, and Oval."
+  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.5/neverhide-empire-v2.14.5.apk",
+  "changelog": "v2.14.5 - The Eyes\n\n- FIX: tapping Updates could close the whole app with no message. The update check is now wrapped so any failure shows a dialog with the exact error instead of killing the process.\n- NEW: Diagnostics screen. It shows the newest crash trace stored on the phone, the exact build and version, and runs the update check safely so we can see what fails.\n- Crash text can be copied straight from the screen."
 }

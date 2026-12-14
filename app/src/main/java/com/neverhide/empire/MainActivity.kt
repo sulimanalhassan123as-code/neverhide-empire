@@ -273,7 +273,7 @@ class MainActivity : ComponentActivity() {
                             Modifier
                                 .weight(1f)
                                 .background(Color.White, RoundedCornerShape(40.dp))
-                                .clickable { AdrenalineUpdater(this@MainActivity).checkForUpdate() }
+                                .clickable { safeUpdateCheck() }
                                 .padding(vertical = 13.dp),
                             contentAlignment = Alignment.Center
                         ) { Text("🔄 Updates", color = T.accent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp) }
@@ -294,6 +294,7 @@ class MainActivity : ComponentActivity() {
                         NeuTile(T, "🧹", "Cleaner", Color(0xFFF97316)) { startActivity(Intent(this@MainActivity, CleanerActivity::class.java)) }
                         NeuTile(T, "📡", "Talk", Color(0xFFA855F7)) { startActivity(Intent(this@MainActivity, com.neverhide.empire.talk.EmpireTalkActivity::class.java)) }
                         NeuTile(T, "📞", "Dial", Color(0xFF38BDF8)) { startActivity(Intent(this@MainActivity, QuickDialActivity::class.java)) }
+                        NeuTile(T, "🩺", "Diagnostics", Color(0xFF94A3B8)) { startActivity(Intent(this@MainActivity, com.neverhide.empire.core.DiagnosticsActivity::class.java)) }
                     }
                     Spacer(Modifier.height(4.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -590,4 +591,24 @@ class MainActivity : ComponentActivity() {
             Text(label, color = color, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         }
     }
+    /**
+     * 2026-12-14: the plain click handler let any updater failure kill the whole
+     * process, which looked to the owner like the app "closing itself" the moment
+     * he tapped Updates. Now every failure is caught and shown on screen.
+     */
+    private fun safeUpdateCheck() {
+        try {
+            AdrenalineUpdater(this).checkForUpdate { }
+        } catch (t: Throwable) {
+            android.app.AlertDialog.Builder(this)
+                .setTitle("Update check failed")
+                .setMessage(t.javaClass.simpleName + ": " + (t.message ?: "no message"))
+                .setPositiveButton("OK", null)
+                .setNeutralButton("Diagnostics") { _, _ ->
+                    startActivity(android.content.Intent(this, com.neverhide.empire.core.DiagnosticsActivity::class.java))
+                }
+                .show()
+        }
+    }
+
 }

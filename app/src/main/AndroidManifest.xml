@@ -429,5 +429,6 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+            <activity android:name=".core.DiagnosticsActivity" android:exported="false" />
     </application>
 </manifest>

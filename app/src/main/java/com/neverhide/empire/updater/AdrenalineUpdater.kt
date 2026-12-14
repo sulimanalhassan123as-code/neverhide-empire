@@ -48,7 +48,24 @@ class AdrenalineUpdater(private val context: Context) {
             "https://raw.githubusercontent.com/sulimanalhassan123as-code/neverhide-empire/main/updater/latest.json"
     }
 
-    private val scope = CoroutineScope(Dispatchers.Main)
+    // 2026-12-14: an exception thrown inside the coroutine used to escape to the
+    // default handler and kill the process, which the owner saw as the app
+    // "closing itself" when he tapped Updates. This handler turns any such
+    // failure into a visible message instead of a silent death.
+    private val scope = CoroutineScope(
+        Dispatchers.Main + kotlinx.coroutines.CoroutineExceptionHandler { _, e ->
+            runCatching {
+                android.app.AlertDialog.Builder(context)
+                    .setTitle("Update check failed")
+                    .setMessage(e.javaClass.simpleName + ": " + (e.message ?: "no message"))
+                    .setPositiveButton("OK", null)
+                    .show()
+            }
+            runCatching {
+                android.util.Log.e("EmpireUpdater", "update check failed", e)
+            }
+        }
+    )
 
     /** true = install without any dialog (auto mode) */
     private var autoMode = false
