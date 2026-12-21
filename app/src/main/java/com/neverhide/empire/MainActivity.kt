@@ -273,7 +273,7 @@ class MainActivity : ComponentActivity() {
                             Modifier
                                 .weight(1f)
                                 .background(Color.White, RoundedCornerShape(40.dp))
-                                .clickable { safeUpdateCheck() }
+                                .clickable { startActivity(Intent(this@MainActivity, com.neverhide.empire.updater.UpdateActivity::class.java)) }
                                 .padding(vertical = 13.dp),
                             contentAlignment = Alignment.Center
                         ) { Text("🔄 Updates", color = T.accent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp) }

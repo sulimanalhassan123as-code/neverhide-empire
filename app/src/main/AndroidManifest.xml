@@ -430,5 +430,6 @@
         </provider>
 
             <activity android:name=".core.DiagnosticsActivity" android:exported="false" />
+            <activity android:name=".updater.UpdateActivity" android:exported="false" />
     </application>
 </manifest>

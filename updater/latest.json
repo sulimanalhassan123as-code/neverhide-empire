@@ -1,7 +1,7 @@
 {
-  "versionCode": 73,
-  "versionName": "2.14.5",
+  "versionCode": 74,
+  "versionName": "2.14.6",
   "tier": "patch",
-  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.5/neverhide-empire-v2.14.5.apk",
-  "changelog": "v2.14.5 - The Eyes\n\n- FIX: tapping Updates could close the whole app with no message. The update check is now wrapped so any failure shows a dialog with the exact error instead of killing the process.\n- NEW: Diagnostics screen. It shows the newest crash trace stored on the phone, the exact build and version, and runs the update check safely so we can see what fails.\n- Crash text can be copied straight from the screen."
+  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.6/neverhide-empire-v2.14.6.apk",
+  "changelog": "v2.14.6 - Update Center\n\n- FIX: tapping Updates could still close the whole app. That button now opens a plain Update Center screen that does the check on a background thread and prints every error instead of dying.\n- The Update Center shows your installed build, the version on the server, the changelog, a download progress bar, and it verifies the APK signature before installing.\n- Nothing in that path uses Compose, coroutines or dialogs any more, so a failure can no longer take the process down silently.\n- Diagnostics is still on the home screen for the crash reader."
 }

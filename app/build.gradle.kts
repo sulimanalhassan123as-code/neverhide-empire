@@ -21,8 +21,8 @@ android {
         applicationId = "com.neverhide.empire"
         minSdk = 26
         targetSdk = 34
-        versionCode = 73
-        versionName = "2.14.5"
+        versionCode = 74
+        versionName = "2.14.6"
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "BRIDGE_SECRET", "\"" + localSecret("bridge.secret") + "\"")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
