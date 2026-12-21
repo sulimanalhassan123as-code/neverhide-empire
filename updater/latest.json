@@ -1,7 +1,7 @@
 {
-  "versionCode": 74,
-  "versionName": "2.14.6",
+  "versionCode": 75,
+  "versionName": "2.14.7",
   "tier": "patch",
-  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.6/neverhide-empire-v2.14.6.apk",
-  "changelog": "v2.14.6 - Update Center\n\n- FIX: tapping Updates could still close the whole app. That button now opens a plain Update Center screen that does the check on a background thread and prints every error instead of dying.\n- The Update Center shows your installed build, the version on the server, the changelog, a download progress bar, and it verifies the APK signature before installing.\n- Nothing in that path uses Compose, coroutines or dialogs any more, so a failure can no longer take the process down silently.\n- Diagnostics is still on the home screen for the crash reader."
+  "apkUrl": "https://github.com/sulimanalhassan123as-code/neverhide-empire/releases/download/v2.14.7/neverhide-empire-v2.14.7.apk",
+  "changelog": "v2.14.7 - the Android 8 crash is dead\n\nROOT CAUSE FOUND: the update check called PackageInfo.getLongVersionCode(), which only exists on Android 9 and newer. On an Android 8 phone that threw NoSuchMethodError every single time, which is why tapping Updates closed the app.\n\n- Fixed with a version-safe helper that falls back to versionCode on Android 8.\n- Audited the whole codebase: every other modern-API call (install source, version code in Diagnostics and Update Center) was already guarded.\n- Update Center and Diagnostics both stay in place."
 }

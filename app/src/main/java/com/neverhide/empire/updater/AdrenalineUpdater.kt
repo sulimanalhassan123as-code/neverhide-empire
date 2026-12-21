@@ -2,6 +2,7 @@ package com.neverhide.empire.updater
 
 import android.app.AlertDialog
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,7 +96,7 @@ class AdrenalineUpdater(private val context: Context) {
     }
 
     private suspend fun compareAndPrompt(manifest: JSONObject, onResult: (String) -> Unit) {
-        val current = context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
+        val current = installedVersionCode()
         val remote = manifest.optLong("versionCode", current)
 
         if (remote > current) {
@@ -111,6 +112,18 @@ class AdrenalineUpdater(private val context: Context) {
             Toast.makeText(context, "✅ You are up to date (${manifest.optString("versionName", "")})", Toast.LENGTH_SHORT).show()
             onResult("latest")
         }
+    }
+
+    /**
+     * 2026-12-21 ROOT CAUSE: PackageInfo.getLongVersionCode() was added in
+     * Android 9 (API 28). On an Android 8 device every update check threw
+     * NoSuchMethodError and killed the check. minSdk here is 26, so this guard
+     * is mandatory, not defensive padding.
+     */
+    private fun installedVersionCode(): Long {
+        val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
+        return if (Build.VERSION.SDK_INT >= 28) pkg.longVersionCode
+        else @Suppress("DEPRECATION") pkg.versionCode.toLong()
     }
 
     private fun fetchManifest(url: String, isGitHubApi: Boolean = false): JSONObject {
